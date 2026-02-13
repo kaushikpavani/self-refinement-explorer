@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self-Refinement Loop Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🔄 Self-Refinement Loop Explorer</h1>
+            <p class="subtitle">Watch how iterative refinement improves outputs through self-critique</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Control Panel -->
+            <aside class="control-panel">
+                <div class="control-group">
+                    <label for="problem-select">Problem Type</label>
+                    <select id="problem-select">
+                        <option value="fraud">Fraud Transaction Assessment</option>
+                        <option value="code-bug">Code Bug Analysis</option>
+                        <option value="data-quality">Data Quality Issue</option>
+                        <option value="constraint">Constraint Optimization</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="depth-slider">Refinement Depth: <span id="depth-value">3</span></label>
+                    <input type="range" id="depth-slider" min="1" max="5" value="3">
+                </div>
+
+                <div class="control-group">
+                    <label for="strength-toggle">Feedback Strength</label>
+                    <div class="toggle-group">
+                        <button class="toggle-btn active" data-strength="lenient">Lenient</button>
+                        <button class="toggle-btn" data-strength="strict">Strict</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <button id="play-button" class="play-button">▶ Start Refinement</button>
+                </div>
+
+                <div class="info-box">
+                    <h4>What You're Seeing</h4>
+                    <p>Each iteration shows how the model critiques itself and improves based on feedback. Watch the quality metrics climb as refinement progresses.</p>
+                </div>
+            </aside>
+
+            <!-- Animation & Visualization Area -->
+            <main class="explorer-main">
+                <div class="animation-area">
+                    <div class="iteration-display">
+                        <div class="iteration-header">
+                            <h3>Iteration <span id="current-iteration">0</span></h3>
+                            <div class="quality-badge">
+                                Quality: <span id="current-quality">0</span>%
+                            </div>
+                        </div>
+
+                        <!-- Output Text -->
+                        <div class="output-text" id="output-text">
+                            <p>Select a problem and click "Start Refinement" to begin.</p>
+                        </div>
+
+                        <!-- Feedback/Critique -->
+                        <div class="feedback-box" id="feedback-box" style="display: none;">
+                            <h4>Self-Critique Feedback</h4>
+                            <p id="feedback-text"></p>
+                        </div>
+                    </div>
+
+                    <!-- Quality Metrics Chart -->
+                    <div class="metrics-chart">
+                        <h4>Quality Progression</h4>
+                        <svg id="quality-chart" width="100%" height="200"></svg>
+                    </div>
+                </div>
+
+                <!-- Iteration Comparison -->
+                <div class="comparison-section">
+                    <h3>Iteration Comparison</h3>
+                    <div class="iterations-carousel" id="iterations-carousel">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
